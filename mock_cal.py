@@ -1,3 +1,19 @@
+# curl:
+# 1. Get availability
+# curl 'http://127.0.0.1:8000/api/calendly/availability?date=2025-11-27&appointment_type=Consultation'
+
+
+# 2. Book a slot
+#curl -X POST 'http://127.0.0.1:8000/api/calendly/book' \
+  # -H 'Content-Type: application/json' \
+  # -d '{
+  #   "date":"2025-11-27",
+  #   "start_time":"09:00",
+  #   "appointment_type":"Consultation",
+  #   "patient":{"first_name":"Ali","last_name":"Khan","email":"ali@example.com","phone":"+911234567890"}
+  # }'
+
+
 
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -182,4 +198,5 @@ def book(req: BookingRequest):
         patient=req.patient,
         message="Booking confirmed",
     )
+
 
